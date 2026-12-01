@@ -21,7 +21,7 @@ module OpenAPIParser::Schemas
       media_type = select_media_type(content_type)
       return params unless media_type
 
-      media_type.validate_parameter(params, options)
+      media_type.validate_parameter(params, options, validator: validator_for(content_type))
     end
 
     # select media type by content_type (consider wild card definition)
@@ -29,6 +29,14 @@ module OpenAPIParser::Schemas
     # @return [OpenAPIParser::Schemas::MediaType, nil]
     def select_media_type(content_type)
       select_media_type_from_content(content_type, content)
+    end
+
+    private
+
+    def validator_for(content_type)
+      return OpenAPIParser::SchemaValidator::MultipartValidator if content_type.to_s.casecmp?('multipart/form-data')
+
+      OpenAPIParser::SchemaValidator
     end
   end
 end

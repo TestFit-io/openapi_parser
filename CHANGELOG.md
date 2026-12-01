@@ -1,4 +1,5 @@
 ## Unreleased
+* check `format: binary` in `multipart/form-data` request bodies: a part must be a file, such as the Hash that Rack parses a file part into or an object that responds to `read`, and anything else fails with `NotFile`. An empty part is still accepted. Binary was skipped before, so a text part that passed may now fail. Response bodies and other request content types are unchanged (#108)
 * validate an `allOf` parent against its own schema in OpenAPI 3.0.4 and later, without following its discriminator to a child. Earlier documents retain discriminator dispatch
 * support the `contains`, `minContains` and `maxContains` keywords (OpenAPI 3.1): an array with no item valid against `contains` now fails with `NotContains`. With `minContains`, an array with fewer valid items than that fails with `LessThanMinContains` instead. With `maxContains`, an array with more valid items than that fails with `MoreThanMaxContains`. They were ignored before, so a value that passed may now fail
 * add `SpecValidator` rule `ContainsIn30`: detect `contains`, `minContains` and `maxContains` in 3.0 documents (3.1 additions)

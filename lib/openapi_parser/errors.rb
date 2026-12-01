@@ -32,6 +32,17 @@ module OpenAPIParser
     end
   end
 
+  class NotFile < OpenAPIError
+    def initialize(data, reference)
+      super(reference)
+      @data = data
+    end
+
+    def message
+      "#{@reference} expected a file, but received #{@data.class}: #{@data.inspect}"
+    end
+  end
+
   class NotNullError < OpenAPIError
     def message
       "#{@reference} does not allow null values"
