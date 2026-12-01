@@ -15,8 +15,9 @@ module OpenAPIParser::Schemas
     # validate params by schema definitions
     # @param [Hash] params
     # @param [OpenAPIParser::SchemaValidator::Options] options
-    def validate_parameter(params, options)
-      OpenAPIParser::SchemaValidator.validate(params, schema, options)
+    # @param [Class] validator OpenAPIParser::SchemaValidator or a subclass
+    def validate_parameter(params, options, validator: OpenAPIParser::SchemaValidator)
+      validator.validate(params, schema, options)
     end
   end
 end
