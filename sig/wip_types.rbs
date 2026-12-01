@@ -16,6 +16,12 @@ end
 class OpenAPIParser::SchemaValidator::StringValidator
 end
 
+class OpenAPIParser::SchemaValidator::MultipartValidator < OpenAPIParser::SchemaValidator
+end
+
+class OpenAPIParser::SchemaValidator::FilePartValidator < OpenAPIParser::SchemaValidator::StringValidator
+end
+
 class OpenAPIParser::SchemaValidator::IntegerValidator
 end
 
