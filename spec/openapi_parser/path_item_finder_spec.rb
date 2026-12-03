@@ -110,4 +110,47 @@ RSpec.describe OpenAPIParser::PathItemFinder do
       expect(subject.operation_object(:blah, '/pets')).to eq(nil)
     end
   end
+
+  describe OpenAPIParser::PathItemFinder::PathTemplate do
+    subject { described_class.new('/org/{org_id}/users/{id}.json') }
+
+    it 'counts its segments' do
+      expect(subject.path).to eq '/org/{org_id}/users/{id}.json'
+      expect(subject.depth).to eq 5
+    end
+
+    it 'returns the path parameters of a matching request path' do
+      expect(subject.match(['', 'org', '1', 'users', '2.json'])).to eq({ 'org_id' => '1', 'id' => '2' })
+    end
+
+    it 'returns an empty Hash for a matching path without parameters' do
+      expect(described_class.new('/pets').match(['', 'pets'])).to eq({})
+    end
+
+    it 'does not match when a segment without parameters differs' do
+      expect(subject.match(['', 'orgs', '1', 'users', '2.json'])).to be_nil
+    end
+
+    it 'does not match when a segment with parameters does not match' do
+      expect(subject.match(['', 'org', '1', 'users', '2.xml'])).to be_nil
+    end
+  end
+
+  describe OpenAPIParser::PathItemFinder::Segment do
+    it 'has no parameters for a literal segment' do
+      segment = described_class.new('users')
+      expect(segment.parameterized?).to eq false
+      expect(segment.params('users')).to be_nil
+    end
+
+    it 'returns the parameters of a matching segment' do
+      segment = described_class.new('{id}.json')
+      expect(segment.parameterized?).to eq true
+      expect(segment.params('123.json')).to eq({ 'id' => '123' })
+    end
+
+    it 'returns nil when the request segment does not match' do
+      expect(described_class.new('{id}.json').params('123.xml')).to be_nil
+    end
+  end
 end
