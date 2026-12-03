@@ -1,5 +1,8 @@
 ## Unreleased
 
+## 2.8.0.2 (TestFit fork)
+* find the operation for a request path faster. Each path template is split once and its segment regexps are compiled once, instead of on every request, and only paths of the same depth whose fixed segments match are checked. On a document with 142 paths, a lookup takes about an eighth of the time and allocates about 1/25 as many objects
+
 ## 2.8.0.1 (TestFit fork)
 * check `format: binary` in `multipart/form-data` request bodies: a part must be a file, such as the Hash that Rack parses a file part into or an object that responds to `read`, and anything else fails with `NotFile`. An empty part is still accepted. Binary was skipped before, so a text part that passed may now fail. Response bodies and other request content types are unchanged (#108)
 
