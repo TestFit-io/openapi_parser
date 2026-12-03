@@ -54,6 +54,12 @@ module OpenAPIParser::Schemas
     # that declares no version follows the document that loaded it.
     # @return [Boolean]
     def use_3_2_features?
+      return @use_3_2_features if defined?(@use_3_2_features)
+
+      @use_3_2_features = compute_use_3_2_features
+    end
+
+    private def compute_use_3_2_features
       return true if @config.allow_3_2_features
 
       version = openapi_version
